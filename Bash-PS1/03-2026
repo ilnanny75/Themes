@@ -1,0 +1,1 @@
+PS1='\[\e[1;32m\]\u \[\e[0;37m\]| \[\e[1;34m\]\w\[\e[0m\]$(git branch 2>/dev/null | grep "^*" | sed "s/* / /" | xargs -I{} echo " \[\e[1;35m\] {}") \n\[\e[1;32m\]╰─▶ \[\e[0m\]'
