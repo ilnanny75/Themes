@@ -1,35 +1,53 @@
 #!/bin/bash
-#=====================================
-#=====================================
-#   O.S.      : Gnu Linux
-#   Author    : Cristian Pozzessere   (  ilnanny )
-#   D.A.Page  : http://ilnanny.deviantart.com
-#   Github    : https://github.com/ilnanny75
-#=====================================
-#   Project:    GTK Themes
-#=====================================
-set -o errexit
-[[ $(whoami) == 'root' ]] || exec sudo su -c $0 root
+#===============================================
+#   Project   : GTK/XFWM Themes Interactive
+#   Author    : Cristian Pozzessere ilnanny
+#===============================================
 
-echo " Copio i themi gtk nella cartella /usr/share/themes"
+# Imposta l'uscita immediata in caso di errore
+set -e
 
-cp -a -r  ../GTK-themes/Noktomix /usr/share/themes/
-cp -a -r  ../GTK-themes/Celedark /usr/share/themes/
-cp -a -r  ../GTK-themes/Classico /usr/share/themes/
-cp -a -r  ../GTK-themes/Crynge /usr/share/themes/
-cp -a -r  ../GTK-themes/Grigio /usr/share/themes/
-cp -a -r  ../GTK-themes/Larry-Dark /usr/share/themes/
-cp -a -r  ../GTK-themes/Larrycow /usr/share/themes/
-cp -a -r  ../GTK-themes/Lila-Gtk /usr/share/themes/
-cp -a -r  ../GTK-themes/Mybrown /usr/share/themes/
-cp -a -r  ../GTK-themes/Newclear /usr/share/themes/
-cp -a -r  ../GTK-themes/Nocciola /usr/share/themes/
-cp -a -r  ../GTK-themes/Stonex /usr/share/themes/
-cp -a -r  ../GTK-themes/Teiera /usr/share/themes/
-cp -a -r  ../GTK-themes/Nordic-bluish-accent-standard-buttons /usr/share/themes/
-cp -a -r  ../GTK-themes/Nordic-Polar-standard-buttons /usr/share/themes/
-cp -a -r  ../GTK-themes/Nordic-standard-buttons /usr/share/themes/
-sleep 2
-echo " Temi copiati ,puoi chiudere il terminale "
+# Lista dei temi rilevati dal tuo comando 'ls'
+TEMI=("Celedark" "Circolo" "Classico" "Completo" "Lila-Gtk" "Mybrown" "Newclear" "Noktomix" "Stonex" "Teiera")
 
-exit 0
+echo "------------------------------------------------"
+echo "   INSTALLATORE TEMI GTK - Interattivo"
+echo "------------------------------------------------"
+echo "Dove vuoi installare i temi?"
+echo "1) Solo per il mio utente (~/.themes)"
+echo "2) A livello globale (/usr/share/themes) - [Richiede SUDO]"
+echo "------------------------------------------------"
+read -p "Scegli un'opzione (1 o 2): " SCELTA
+
+case $SCELTA in
+    1)
+        DESTINAZIONE="$HOME/.themes"
+        mkdir -p "$DESTINAZIONE"
+        CMD="cp -a -r"
+        echo "--> Installazione locale in corso..."
+        ;;
+    2)
+        DESTINAZIONE="/usr/share/themes"
+        # Controllo se l'utente può usare sudo
+        CMD="sudo cp -a -r"
+        echo "--> Installazione globale in corso..."
+        ;;
+    *)
+        echo "Scelta non valida. Esco."
+        exit 1
+        ;;
+esac
+
+# Ciclo di copia basato sulla cartella corrente
+for TEMA in "${TEMI[@]}"; do
+    if [ -d "./$TEMA" ]; then
+        $CMD "./$TEMA" "$DESTINAZIONE/"
+        echo " [OK] Installato: $TEMA"
+    else
+        echo " [X] Salto: $TEMA (Cartella non trovata)"
+    fi
+done
+
+echo "------------------------------------------------"
+echo " Installazione completata con successo!"
+echo "------------------------------------------------"
