@@ -4,7 +4,7 @@
   <a href="https://www.gnome-look.org/u/ilnanny75/products"><img src="https://img.shields.io/badge/Gnome--Look-181717?style=for-the-badge&logo=gnome&logoColor=white" /></a>
   <a href="https://openclipart.org/artist/ilnanny"><img src="https://img.shields.io/badge/OpenClipart-181717?style=for-the-badge&logo=inkscape&logoColor=white" /></a>
 </p>
----
+
 # 🎨 Ilnanny's Themes & Styles Repository
 Tutti gli elementi estetici per il mio ambiente Openbox/XFCE.
 
